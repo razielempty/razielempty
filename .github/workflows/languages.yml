@@ -1,0 +1,11 @@
+name: Generate languages card
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder
+        run: echo "Adicione aqui o codigo para gerar o card de linguagens."
