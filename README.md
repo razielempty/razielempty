@@ -4,11 +4,18 @@
 
 <br>
 
-## Raziel Macedo
-
-Desenvolvedor front-end em constante evolucao.
-
-Criando interfaces com React, TypeScript e JavaScript, aprendendo Python e backend e desenvolvendo projetos para meu portfolio.
+<table>
+  <tr>
+    <td width="150">
+      <img src="profile.jpg" width="140" alt="Avatar do perfil">
+    </td>
+    <td>
+      <h2>Raziel Macedo</h2>
+      <p>Desenvolvedor front-end em constante evolucao.</p>
+      <p>Criando interfaces com React, TypeScript e JavaScript, aprendendo Python e backend e desenvolvendo projetos para meu portfolio.</p>
+    </td>
+  </tr>
+</table>
 
 ## Stack
 
