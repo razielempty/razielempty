@@ -2,7 +2,7 @@
   <img src="banner-original.png" width="100%" alt="Anime banner">
 </div>
 
-<h1 align="center">Olá, eu sou o Raziel 👋</h1>
+<h1 align="center">Raziel </h1>
 
 <p align="center">
   <b>Front-end Developer</b><br>
