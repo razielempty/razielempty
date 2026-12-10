@@ -19,12 +19,40 @@ jobs:
 
     steps:
       - name: generate stats.svg
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false
-          path: dist/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          mkdir -p dist
+          python - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          username = "razielempty"
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats"}
+
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request) as response:
+                  return json.load(response)
+
+          user = get(f"https://api.github.com/users/{username}")
+          repos = get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated")
+          public_repos = user.get("public_repos", len(repos))
+          stars = sum(repo.get("stargazers_count", 0) for repo in repos)
+          forks = sum(repo.get("forks_count", 0) for repo in repos)
+
+          svg = f'''<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="#282a36" stroke="#e4e2e2"/>
+          <text x="25" y="35" fill="#ff6e96" font-family="Segoe UI, Ubuntu, sans-serif" font-size="18" font-weight="700">{username}'s GitHub Stats</text>
+          <g fill="#f8f8f2" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14">
+            <text x="25" y="75"><tspan fill="#ffb86c">Public Repositories:</tspan> {public_repos}</text>
+            <text x="25" y="105"><tspan fill="#ffb86c">Stars:</tspan> {stars}</text>
+            <text x="25" y="135"><tspan fill="#ffb86c">Forks:</tspan> {forks}</text>
+            <text x="25" y="165"><tspan fill="#ffb86c">Followers:</tspan> {user.get("followers", 0)}</text>
+          </g>
+          </svg>'''
+          Path("dist/stats.svg").write_text(svg, encoding="utf-8")
+          PY
 
 
       - name: push stats.svg to the output branch
