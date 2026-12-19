@@ -1,0 +1,10 @@
+<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="#282a36" stroke="#e4e2e2"/>
+<text x="25" y="35" fill="#ff6e96" font-family="Segoe UI, Ubuntu, sans-serif" font-size="18" font-weight="700">razielempty's GitHub Stats</text>
+<g fill="#f8f8f2" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14">
+  <text x="25" y="75"><tspan fill="#ffb86c">Public Repositories:</tspan> 2</text>
+  <text x="25" y="105"><tspan fill="#ffb86c">Stars:</tspan> 1</text>
+  <text x="25" y="135"><tspan fill="#ffb86c">Forks:</tspan> 0</text>
+  <text x="25" y="165"><tspan fill="#ffb86c">Followers:</tspan> 1</text>
+</g>
+</svg>
